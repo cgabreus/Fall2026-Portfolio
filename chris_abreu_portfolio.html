@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris Abreu · Fall 2026 Portfolio</title>
+  <meta name="description" content="Academic & Engineering Portfolio of Christian Gabriel Abreu-Soto (Chris Abreu) — MIS Senior at C.T. Bauer College of Business, University of Houston. Showcasing HypeHolders.io and Domestiq." />
+
+  <!-- Google Fonts: Portfolio Shell (Space Grotesk, Inter), HypeHolders (Press Start 2P, VT323), Domestiq (Bricolage Grotesque, Figtree) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@600;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       0. GLOBAL PORTFOLIO SHELL (Minimal Dark Editorial Frame)
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell-wrap {
+      width: min(1160px, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    /* Sticky Top Bar */
+    .shell-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .shell-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 62px;
+      padding: 0.5rem 0;
+    }
+    .shell-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .shell-brand span { color: #64748b; font-weight: 500; }
+    .shell-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .shell-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .shell-links a:hover { color: #ffffff; }
+    .shell-print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .shell-print-btn:hover { background: #334155; border-color: rgba(248, 250, 252, 0.45); }
+
+    /* Compact Editorial Hero */
+    .shell-hero {
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+      background:
+        radial-gradient(48rem 24rem at 15% 0%, rgba(255, 43, 214, 0.08), transparent 60%),
+        radial-gradient(48rem 24rem at 85% 100%, rgba(22, 72, 192, 0.14), transparent 60%),
+        #090b10;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .shell-kicker {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 0.75rem;
+    }
+    .shell-hero h1 {
+      margin: 0 0 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      max-width: 18ch;
+    }
+    .shell-hero-lead {
+      margin: 0 0 1.4rem;
+      max-width: 66ch;
+      font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+      color: #94a3b8;
+    }
+    .shell-hero-lead strong { color: #e2e8f0; font-weight: 600; }
+
+    /* Repository Privacy Notice Badge */
+    .privacy-badge {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      max-width: 780px;
+      margin-bottom: 2.25rem;
+    }
+    .privacy-badge svg { flex: none; width: 18px; height: 18px; color: #fbbf24; margin-top: 2px; }
+
+    /* Contrasting Quick-Jump Preview Cards */
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .jump-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .jump-card:hover { transform: translateY(-3px); }
+
+    /* Jump Card 1: HypeHolders Preview */
+    .jump-hh {
+      background: #110d17;
+      border: 1px solid #5a2a5e;
+      box-shadow: inset 1px 1px 0 #3a3048, inset -1px -1px 0 #050307, 0 0 0 1px rgba(255, 43, 214, 0.45), 6px 6px 0 #000;
+      color: #e9e3ff;
+    }
+    .jump-hh-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+      background:
+        repeating-linear-gradient(-45deg, #ff2bd6 0 7px, #0d0a12 7px 14px) left bottom / 100% 5px no-repeat,
+        repeating-linear-gradient(115deg, transparent 0 7px, rgba(255, 255, 255, 0.14) 7px 10px) right top / 96px calc(100% - 5px) no-repeat,
+        linear-gradient(90deg, #3d0852 0%, #9a12b4 38%, #ff2bd6 78%, #ff6be4 100%) left top / 100% calc(100% - 5px) no-repeat;
+    }
+    .jump-hh-body { padding: 1.25rem; }
+    .jump-hh-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      color: #39ff14;
+      text-shadow: 2px 2px 0 #ff2bd6;
+      margin: 0.4rem 0 0.6rem;
+    }
+    .jump-hh-title span { color: #ff2bd6; text-shadow: 2px 2px 0 #39ff14; }
+    .jump-hh-desc { font-family: 'VT323', monospace; font-size: 1.2rem; color: #c7bede; margin: 0 0 0.9rem; line-height: 1.25; }
+    .jump-hh-cta { font-family: 'Press Start 2P', monospace; font-size: 9px; color: #00f0ff; }
+
+    /* Jump Card 2: Domestiq Preview */
+    .jump-dm {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #edf4fc;
+      border: 1.5px solid #cfdaec;
+      box-shadow: 0 18px 36px -14px rgba(11, 37, 102, 0.45);
+      color: #0e1b3d;
+    }
+    .jump-dm-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.25rem;
+      background: linear-gradient(90deg, #0b2566 0%, #1648c0 65%, #6fa8ec 100%);
+      color: #ffffff;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .jump-dm-body { padding: 1.25rem; }
+    .jump-dm-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0b2566;
+      margin: 0.2rem 0 0.5rem;
+    }
+    .jump-dm-desc { font-family: 'Figtree', sans-serif; font-size: 0.92rem; color: #4a5878; margin: 0 0 0.9rem; line-height: 1.45; }
+    .jump-dm-cta { font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.88rem; font-weight: 700; color: #1648c0; }
+
+    @media (max-width: 760px) {
+      .jump-grid { grid-template-columns: 1fr; }
+      .shell-links a.hide-sm { display: none; }
+    }
+
+    /* =========================================================================
+       1. SECTION 01: HYPEHOLDERS.IO (#hypeholders) — STRICTLY SCOPED
+       ========================================================================= */
+    #hypeholders {
+      --hh-bg: #07060a;
+      --hh-panel: #c3c3c3;
+      --hh-panel-dark: #1a1420;
+      --hh-mp-bg: #110d17;
+      --hh-mp-line: #2c2438;
+      --hh-mp-hi: #3a3048;
+      --hh-mp-lo: #050307;
+      --hh-green: #39ff14;
+      --hh-pink: #ff2bd6;
+      --hh-cyan: #00f0ff;
+      --hh-red: #ff1f3d;
+      --hh-ink: #e9e3ff;
+      --hh-muted: #8a7fa3;
+      --hh-pixel: 'Press Start 2P', monospace;
+      --hh-term: 'VT323', monospace;
+
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 10%, #2a0b2e 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, #062b14 0%, transparent 40%),
+        var(--hh-bg);
+      color: var(--hh-ink);
+      font-family: var(--hh-term);
+      font-size: 20px;
+      line-height: 1.3;
+      cursor: crosshair;
+      padding: 48px 0 52px;
+      border-bottom: 3px solid var(--hh-pink);
+    }
+    #hypeholders ::selection { background: #ff2bd6; color: #fff; }
+
+    /* Scoped Grain & Scanlines */
+    #hypeholders .hh-grain,
+    #hypeholders .hh-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    #hypeholders .hh-grain {
+      opacity: 0.18;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #hypeholders .hh-scanlines {
+      background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.25) 2px 3px);
+    }
+
+    /* Top & Bottom Ticker Tapes */
+    #hypeholders .hh-tape {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 30px;
+      overflow: hidden;
+      z-index: 4;
+      background: rgba(0, 0, 0, 0.72);
+      border-block: 1px solid #2b2236;
+      font-family: var(--hh-pixel);
+      font-size: 10px;
+      line-height: 30px;
+      white-space: nowrap;
+      contain: layout paint;
+    }
+    #hypeholders .hh-tape.top { top: 0; }
+    #hypeholders .hh-tape.bottom { bottom: 0; }
+    #hypeholders .hh-tape::before,
+    #hypeholders .hh-tape::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 60px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #hypeholders .hh-tape::before { left: 0; background: linear-gradient(90deg, #07060a, transparent); }
+    #hypeholders .hh-tape::after { right: 0; background: linear-gradient(-90deg, #07060a, transparent); }
+    #hypeholders .hh-tape-track {
+      display: inline-block;
+      will-change: transform;
+      animation: hh-tape-scroll 38s linear infinite;
+    }
+    #hypeholders .hh-tape-track.rev { animation-direction: reverse; }
+    #hypeholders .hh-tape-track span { margin-right: 34px; color: #b9aed0; }
+    #hypeholders .hh-tape-track b { font-weight: normal; margin-left: 8px; }
+    #hypeholders .hh-tape-track .up { color: var(--hh-green); }
+    #hypeholders .hh-tape-track .dn { color: var(--hh-red); }
+    #hypeholders .hh-tape-track .rug { color: #000; background: var(--hh-red); padding: 2px 6px; }
+    @keyframes hh-tape-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    #hypeholders .hh-inner {
+      position: relative;
+      z-index: 5;
+      width: min(1160px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    /* HYPE OS Window Chrome & Rug Tape Titlebar */
+    #hypeholders .hh-win {
+      background: var(--hh-mp-bg);
+      border: 1px solid #5a2a5e;
+      box-shadow: inset 1px 1px 0 var(--hh-mp-hi), inset -1px -1px 0 var(--hh-mp-lo), 0 0 0 1px rgba(255, 43, 214, 0.45), 6px 6px 0 #000;
+    }
+    #hypeholders .hh-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px 11px;
+      color: #fff;
+      font-family: var(--hh-pixel);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 0 #000;
+      user-select: none;
+      background:
+        repeating-linear-gradient(-45deg, #ff2bd6 0 7px, #0d0a12 7px 14px) left bottom / 100% 5px no-repeat,
+        repeating-linear-gradient(115deg, transparent 0 7px, rgba(255, 255, 255, 0.14) 7px 10px) right top / 96px calc(100% - 5px) no-repeat,
+        linear-gradient(90deg, #3d0852 0%, #9a12b4 38%, #ff2bd6 78%, #ff6be4 100%) left top / 100% calc(100% - 5px) no-repeat;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    }
+    #hypeholders .tb-btns { display: inline-flex; flex: none; }
+    #hypeholders .tb-btns i {
+      display: inline-block;
+      width: 18px;
+      height: 16px;
+      margin-left: 3px;
+      background: #241d30;
+      color: #fff;
+      font-style: normal;
+      font-size: 9px;
+      text-align: center;
+      line-height: 15px;
+      border: 1px solid;
+      border-color: #6a5a80 #000 #000 #6a5a80;
+      box-shadow: 1px 1px 0 #000;
+      cursor: pointer;
+    }
+    #hypeholders .tb-btns i:hover { background: var(--hh-pink); }
+    #hypeholders .hh-win-body { padding: 16px; }
+
+    /* RGB-Split Glitch Logo & BETA Badge */
+    #hypeholders .hh-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    #hypeholders .hh-logo {
+      position: relative;
+      display: inline-block;
+      font-family: var(--hh-pixel);
+      font-size: clamp(20px, 4.4vw, 36px);
+      color: var(--hh-green);
+      text-shadow: 3px 3px 0 var(--hh-pink);
+      margin: 0;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+    #hypeholders .hh-logo span { color: var(--hh-pink); text-shadow: 3px 3px 0 var(--hh-green); }
+    #hypeholders .hh-logo small { font-size: 0.48em; color: var(--hh-cyan); text-shadow: none; }
+    #hypeholders .hh-logo::before,
+    #hypeholders .hh-logo::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      opacity: 0;
+      text-shadow: none;
+    }
+    #hypeholders .hh-logo::before { color: var(--hh-cyan); animation: hh-glitch-a 4.2s steps(1) infinite; }
+    #hypeholders .hh-logo::after { color: var(--hh-red); animation: hh-glitch-b 4.2s steps(1) infinite; }
+    @keyframes hh-glitch-a {
+      0%, 88%, 100% { opacity: 0; transform: none; clip-path: none; }
+      89% { opacity: 0.85; transform: translate(-4px, -1px); clip-path: inset(0 0 55% 0); }
+      91% { opacity: 0.85; transform: translate(3px, 1px); clip-path: inset(60% 0 0 0); }
+      93% { opacity: 0; }
+    }
+    @keyframes hh-glitch-b {
+      0%, 89%, 100% { opacity: 0; transform: none; clip-path: none; }
+      90% { opacity: 0.75; transform: translate(4px, 1px); clip-path: inset(30% 0 30% 0); }
+      92% { opacity: 0.75; transform: translate(-3px, 0); clip-path: inset(0 0 70% 0); }
+      94% { opacity: 0; }
+    }
+
+    #hypeholders .bfx-beta {
+      display: inline-block;
+      font-family: var(--hh-pixel);
+      font-size: 9px;
+      letter-spacing: 1px;
+      padding: 5px 8px 4px;
+      color: var(--hh-green);
+      background: #021a02;
+      border: 1px dashed var(--hh-green);
+      text-shadow: 0 0 4px rgba(57, 255, 20, 0.6);
+      vertical-align: middle;
+    }
+
+    /* Recessed HUD Stat Tiles */
+    #hypeholders .hh-hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    #hypeholders .hh-stat {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 58px;
+      padding: 6px 10px 7px;
+      background: #07050a;
+      border: 1px solid var(--hh-mp-line);
+      box-shadow: inset 2px 2px 0 #000, inset -1px -1px 0 var(--hh-mp-hi);
+    }
+    #hypeholders .hh-stat b {
+      font-family: var(--hh-pixel);
+      font-size: 7px;
+      color: var(--hh-muted);
+      font-weight: normal;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    #hypeholders .hh-stat span {
+      font-size: 24px;
+      line-height: 1;
+      color: var(--hh-green);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #hypeholders .hh-stat.cyan span { color: var(--hh-cyan); }
+    #hypeholders .hh-stat.pink span { color: var(--hh-pink); }
+    #hypeholders .hh-stat.risk span { color: #ffd000; }
+    #hypeholders .hh-stat.risk.hot span { color: var(--hh-red); }
+    #hypeholders .hh-risk-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: #1a1422;
+    }
+    #hypeholders .hh-risk-bar i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      transform: scaleX(0.1);
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, #fff200, var(--hh-red));
+      transition: transform 0.2s linear;
+    }
+
+    /* Chunky 3D Hero Green Button */
+    #hypeholders .hh-play-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      padding: 15px 22px 16px;
+      font-family: var(--hh-pixel);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #062200;
+      text-decoration: none;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #8bff6a 0%, #39ff14 45%, #23c80a 100%);
+      border: 2px solid;
+      border-color: #d4ffc6 #126b03 #126b03 #d4ffc6;
+      box-shadow: 0 5px 0 #0d4f02, 0 7px 0 #000, 0 0 26px rgba(57, 255, 20, 0.35);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    #hypeholders .hh-play-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 30%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-150%) skewX(-20deg);
+      animation: hh-play-shine 4.2s ease-in-out infinite;
+    }
+    @keyframes hh-play-shine {
+      0%, 70% { transform: translateX(-150%) skewX(-20deg); }
+      100% { transform: translateX(450%) skewX(-20deg); }
+    }
+    #hypeholders .hh-play-btn:hover { filter: brightness(1.06); }
+    #hypeholders .hh-play-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #0d4f02, 0 2px 0 #000;
+    }
+
+    /* Interactive Live Mini-Market Simulator (MARKET_DEMO.EXE) */
+    #hypeholders .hh-demo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 18px;
+      margin: 22px 0;
+    }
+    #hypeholders .hh-market {
+      --accent: #ff4fd8;
+      --tint: #3a1436;
+      position: relative;
+      background: var(--hh-mp-bg);
+      border: 1px solid var(--hh-mp-line);
+      box-shadow: inset 1px 1px 0 var(--hh-mp-hi), inset -1px -1px 0 var(--hh-mp-lo), 4px 4px 0 #000;
+      transition: outline-color 0.15s;
+    }
+    #hypeholders .hh-market[data-trait="steady"] { --accent: #7fd8ff; --tint: #1f3340; }
+    #hypeholders .hh-market[data-trait="wild"]   { --accent: #ffb02e; --tint: #3a2a14; }
+    #hypeholders .hh-market[data-trait="hype"]   { --accent: #ff4fd8; --tint: #3a1436; }
+    #hypeholders .hh-market[data-trait="lotto"]  { --accent: #b6ff4a; --tint: #26381a; }
+    #hypeholders .hh-market[data-trait="bouncy"] { --accent: #ffe14d; --tint: #38331a; }
+    #hypeholders .hh-market[data-trait="hater"]  { --accent: #a98bff; --tint: #261f3d; }
+
+    #hypeholders .hh-market.in-green { outline: 3px solid var(--hh-green); outline-offset: -1px; }
+    #hypeholders .hh-market.in-red   { outline: 3px solid var(--hh-red); outline-offset: -1px; }
+
+    #hypeholders .hh-market-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px 6px 12px;
+      background: linear-gradient(90deg, var(--accent), var(--tint) 42%, #15101c 88%);
+      border-bottom: 1px solid var(--hh-mp-line);
+      box-shadow: inset 4px 0 0 var(--accent);
+      color: #fff;
+      font-family: var(--hh-pixel);
+      font-size: 10px;
+      text-shadow: 1px 1px 0 #000;
+    }
+    #hypeholders .hh-market.danger-mode .hh-market-bar {
+      background: linear-gradient(90deg, rgba(255, 31, 61, 0.7), #2a0b12 80%);
+      box-shadow: inset 4px 0 0 var(--hh-red);
+    }
+    #hypeholders .m-trait {
+      font-family: var(--hh-pixel);
+      font-size: 8px;
+      padding: 3px 6px;
+      background: #07050a;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-shadow: none;
+      white-space: nowrap;
+    }
+    #hypeholders .m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    #hypeholders .m-price {
+      font-size: 42px;
+      line-height: 1;
+      color: var(--hh-green);
+      text-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+    }
+    #hypeholders .m-delta {
+      font-family: var(--hh-pixel);
+      font-size: 11px;
+      line-height: 1;
+      padding: 6px 9px;
+      color: #000;
+      background: var(--hh-green);
+    }
+    #hypeholders .m-delta.down { background: var(--hh-red); color: #fff; }
+
+    #hypeholders .m-chart-box {
+      position: relative;
+      height: 185px;
+      background-color: #07050a;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 25%, 12.5% 100%;
+      border: 1px solid var(--hh-mp-line);
+      box-shadow: inset 2px 2px 0 #000;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    #hypeholders .m-chart-box canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Stamp Slam Overlay */
+    #hypeholders .hh-stamp-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 6, 10, 0.65);
+      z-index: 4;
+      padding: 12px;
+      text-align: center;
+    }
+    #hypeholders .hh-stamp-overlay.hidden { display: none; }
+    #hypeholders .hh-stamp {
+      font-family: var(--hh-pixel);
+      font-size: clamp(18px, 4vw, 30px);
+      color: var(--hh-red);
+      border: 6px solid var(--hh-red);
+      padding: 8px 16px;
+      transform: rotate(-10deg);
+      text-shadow: 3px 3px 0 #000;
+      background: rgba(0, 0, 0, 0.78);
+      animation: hh-stamp-slam 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    }
+    #hypeholders .hh-stamp.safe { color: var(--hh-green); border-color: var(--hh-green); }
+    #hypeholders .hh-stamp-sub {
+      margin-top: 10px;
+      font-family: var(--hh-term);
+      font-size: 20px;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+    }
+    @keyframes hh-stamp-slam {
+      from { transform: rotate(-10deg) scale(2.4); opacity: 0; }
+      to { transform: rotate(-10deg) scale(1); opacity: 1; }
+    }
+
+    /* Chunky 3D Trade Keys */
+    #hypeholders .m-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    #hypeholders .hh-btn {
+      font-family: var(--hh-pixel);
+      font-size: 10px;
+      padding: 11px 6px;
+      border: 2px solid;
+      box-shadow: 0 3px 0 #000;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: transform 0.06s, box-shadow 0.06s;
+    }
+    #hypeholders .hh-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 #000; }
+    #hypeholders .hh-btn:disabled { cursor: not-allowed; }
+    #hypeholders .hh-btn.buy {
+      background: linear-gradient(180deg, #1f4d16, #14330f);
+      color: #8bff6a;
+      border-color: #4fae37 #061206 #061206 #4fae37;
+    }
+    #hypeholders .hh-btn.buy:hover:not(:disabled) { background: linear-gradient(180deg, #276120, #18401a); }
+    #hypeholders .hh-btn.buy.max {
+      color: #fff;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #ff8ae9 0%, #ff2bd6 50%, #b3128f 100%);
+      border-color: #ffc4f3 #6e0a57 #6e0a57 #ffc4f3;
+      box-shadow: 0 3px 0 #5a0747;
+    }
+    #hypeholders .hh-btn.sell {
+      position: relative;
+      width: 100%;
+      font-size: 11px;
+      padding: 12px 8px;
+      background: linear-gradient(180deg, #6ff6ff, #00c8d8);
+      color: #001a1d;
+      border-color: #c8fdff #00606a #00606a #c8fdff;
+    }
+    #hypeholders .hh-btn.sell.hot {
+      background: linear-gradient(180deg, #fffaa0, #fff200 55%, #d6c800);
+      color: #1a1600;
+      border-color: #fffde0 #7a7000 #7a7000 #fffde0;
+      box-shadow: 0 0 16px rgba(255, 242, 0, 0.65), 0 3px 0 #000;
+    }
+    #hypeholders .hh-btn.idle,
+    #hypeholders .hh-btn:disabled {
+      background: #15111b;
+      color: #5c536b;
+      border-color: #241d2e #08060b #08060b #241d2e;
+      box-shadow: none;
+      text-shadow: none;
+    }
+
+    /* Trait Selector Dock */
+    #hypeholders .hh-dock {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: #17121f;
+      border: 1px solid var(--hh-mp-line);
+      box-shadow: inset 1px 1px 0 var(--hh-mp-hi), inset -1px -1px 0 var(--hh-mp-lo);
+      margin-bottom: 12px;
+    }
+    #hypeholders .hh-dock-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #241d30;
+      color: var(--hh-ink);
+      border: 2px solid;
+      border-color: #4a3f5c #0a070d #0a070d #4a3f5c;
+      font-family: var(--hh-term);
+      font-size: 19px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    #hypeholders .hh-dock-btn:hover { background: #2f2640; color: var(--hh-green); }
+    #hypeholders .hh-dock-btn.on {
+      background: #191322;
+      border-color: #0a070d #4a3f5c #4a3f5c #0a070d;
+      color: var(--hh-green);
+      box-shadow: inset 0 0 0 1px var(--hh-green);
+    }
+
+    /* Rubric Case Study Windows & Segmented Tabs */
+    #hypeholders .hh-case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    #hypeholders .hh-span-2 { grid-column: 1 / -1; }
+    #hypeholders .hh-tip {
+      border-left: 3px solid var(--hh-pink);
+      background: rgba(255, 43, 214, 0.06);
+      padding: 8px 12px;
+      color: #d6cde8;
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    #hypeholders .hh-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: #07050a;
+      border: 1px solid var(--hh-mp-line);
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    #hypeholders .hh-tab {
+      font-family: var(--hh-pixel);
+      font-size: 9px;
+      padding: 10px 6px;
+      border: 0;
+      background: transparent;
+      color: var(--hh-muted);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    #hypeholders .hh-tab:hover { color: #fff; }
+    #hypeholders .hh-tab.active {
+      background: #1c2a16;
+      color: var(--hh-green);
+      box-shadow: inset 0 0 0 1px #2e6b1c;
+    }
+    #hypeholders .hh-panel-box {
+      background: #0b080f;
+      border: 1px solid var(--hh-mp-line);
+      box-shadow: inset 1px 1px 0 var(--hh-mp-hi), inset -1px -1px 0 var(--hh-mp-lo);
+      padding: 12px 14px;
+    }
+    #hypeholders .hh-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+    #hypeholders .hh-list li strong { color: var(--hh-cyan); font-weight: normal; }
+    #hypeholders .hh-list li b { color: var(--hh-green); font-weight: normal; }
+    #hypeholders .hh-tab-pane.hidden { display: none; }
+
+    @media (max-width: 900px) {
+      #hypeholders .hh-hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #hypeholders .hh-demo-layout { grid-template-columns: 1fr; }
+      #hypeholders .hh-case-grid { grid-template-columns: 1fr; }
+      #hypeholders .hh-tabs { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       2. SECTION 02: DOMESTIQ (#domestiq) — STRICTLY SCOPED
+       ========================================================================= */
+    #domestiq {
+      --dm-night: #0b2566;
+      --dm-cobalt: #1648c0;
+      --dm-sky: #6fa8ec;
+      --dm-haze: #b8d8f7;
+      --dm-horizon: #edf4fc;
+      --dm-ink: #0e1b3d;
+      --dm-muted: #4a5878;
+      --dm-line: #cfdaec;
+      --dm-white: #ffffff;
+      --dm-amber: #ffb81c;
+      --dm-amber-hover: #ffc94a;
+      --dm-focus: #1b5cff;
+      --dm-display: 'Bricolage Grotesque', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --dm-body: 'Figtree', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --dm-radius: 14px;
+      --dm-radius-field: 10px;
+      --dm-wrap: min(1160px, calc(100% - 2.5rem));
+
+      background: var(--dm-horizon);
+      color: var(--dm-ink);
+      font-family: var(--dm-body);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Hero Band */
+    #domestiq .dm-hero-band {
+      position: relative;
+      overflow: hidden;
+      color: var(--dm-white);
+      background:
+        radial-gradient(60rem 30rem at 82% 28%, rgba(255, 255, 255, 0.2), transparent 60%),
+        linear-gradient(180deg, var(--dm-night) 0%, var(--dm-cobalt) 52%, var(--dm-sky) 86%, var(--dm-haze) 100%);
+    }
+    #domestiq .dm-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      width: var(--dm-wrap);
+      margin: 0 auto;
+      padding: 1.5rem 0 0.75rem;
+    }
+    #domestiq .dm-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--dm-white);
+      font-family: var(--dm-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    #domestiq .dm-nav-note {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    #domestiq .dm-hero {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      width: var(--dm-wrap);
+      margin: 0 auto;
+      padding: clamp(1.75rem, 4.5vw, 3.5rem) 0 clamp(8.5rem, 14vw, 11.5rem);
+    }
+    #domestiq .dm-hero h2 {
+      margin: 0;
+      max-width: 12ch;
+      font-family: var(--dm-display);
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      color: var(--dm-white);
+    }
+    #domestiq .dm-intro {
+      max-width: 44ch;
+      margin: 1.35rem 0 1.65rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(1rem, 1.45vw, 1.15rem);
+      line-height: 1.55;
+    }
+    #domestiq .dm-hero-art {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      margin-left: auto;
+    }
+    #domestiq .dm-hero-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    #domestiq .dm-cloudline {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: clamp(70px, 11vw, 145px);
+    }
+
+    /* Animated SVG Flight Path */
+    #domestiq .route-ahead {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.5);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 1 11;
+    }
+    #domestiq .route-trail {
+      fill: none;
+      stroke: var(--dm-white);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+    #domestiq .route-stop {
+      fill: var(--dm-night);
+      stroke: var(--dm-white);
+      stroke-width: 3;
+    }
+    #domestiq .plane {
+      fill: var(--dm-white);
+      filter: drop-shadow(0 8px 10px rgba(6, 22, 70, 0.35));
+    }
+    #domestiq .plane-start {
+      transform: translate(504px, 86px) rotate(-61deg);
+    }
+    @supports (offset-path: path('M0 0')) {
+      #domestiq .plane-start {
+        transform: none;
+        offset-path: path('M44 392 C 196 412, 376 306, 504 86');
+        offset-rotate: auto;
+        offset-distance: 100%;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (offset-path: path('M0 0')) {
+        #domestiq .plane-start {
+          animation: dm-fly 2.8s cubic-bezier(0.45, 0.05, 0.25, 1) 0.3s both;
+        }
+      }
+      #domestiq .route-trail {
+        animation: dm-trail 2.8s cubic-bezier(0.45, 0.05, 0.25, 1) 0.3s both;
+      }
+    }
+    @keyframes dm-fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    @keyframes dm-trail { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+    /* Floating Search / Interactive Simulator */
+    #domestiq .dm-search {
+      position: relative;
+      z-index: 3;
+      width: var(--dm-wrap);
+      margin: calc(-1 * clamp(5.2rem, 8.5vw, 6.8rem)) auto 0;
+    }
+    #domestiq .dm-checkout-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 1.25rem;
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      background: var(--dm-white);
+      border-radius: var(--dm-radius);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 2px 4px rgba(11, 37, 102, 0.06), 0 24px 48px -12px rgba(11, 37, 102, 0.28);
+    }
+    #domestiq .dm-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    #domestiq legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0;
+      margin-bottom: 1rem;
+      color: var(--dm-ink);
+      font-family: var(--dm-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    #domestiq .dm-trip-type {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      color: var(--dm-cobalt);
+      background: #e4edff;
+      border-radius: 999px;
+      font-family: var(--dm-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    #domestiq .dm-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    #domestiq .dm-form-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+      padding: 0.65rem 0.95rem 0.55rem 2.95rem;
+      background: var(--dm-white);
+      border: 1.5px solid var(--dm-line);
+      border-radius: var(--dm-radius-field);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    #domestiq .dm-form-group:hover { border-color: #9fb3d6; }
+    #domestiq .dm-form-group:focus-within {
+      border-color: var(--dm-focus);
+      box-shadow: 0 0 0 4px rgba(27, 92, 255, 0.16);
+    }
+    #domestiq .dm-field-icon {
+      position: absolute;
+      top: 50%;
+      left: 0.9rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      color: var(--dm-cobalt);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    #domestiq .dm-form-group label {
+      color: var(--dm-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    #domestiq .dm-form-input {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      color: var(--dm-ink);
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-family: var(--dm-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    #domestiq select.dm-form-input {
+      padding-right: 1.4rem;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231648c0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0 center;
+      background-size: 1rem;
+    }
+    #domestiq .dm-form-group.has-error {
+      border-color: #d92d20;
+      box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.14);
+    }
+    #domestiq .dm-form-group.has-error .dm-field-icon,
+    #domestiq .dm-form-group.has-error label { color: #b42318; }
+
+    #domestiq .dm-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 3.9rem;
+      padding: 0 1.85rem;
+      color: var(--dm-night);
+      background: var(--dm-amber);
+      border: 0;
+      border-radius: var(--dm-radius-field);
+      font-family: var(--dm-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 150ms ease, transform 150ms ease;
+      white-space: nowrap;
+    }
+    #domestiq .dm-button:hover { background: var(--dm-amber-hover); }
+    #domestiq .dm-button:active { transform: translateY(1px); }
+
+    #domestiq .dm-search-status {
+      margin: 0.9rem 0 0;
+      color: var(--dm-ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    #domestiq .dm-search-status:empty { display: none; }
+    #domestiq .dm-search-status:not(:empty) {
+      padding: 0.9rem 1.15rem;
+      background: var(--dm-white);
+      border-left: 4px solid var(--dm-cobalt);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px -10px rgba(11, 37, 102, 0.25);
+    }
+    #domestiq .dm-search-status.is-error:not(:empty) {
+      border-left-color: #d92d20;
+      color: #7a1a12;
+    }
+    #domestiq .dm-json-pre {
+      margin: 0.65rem 0 0;
+      padding: 0.85rem 1rem;
+      background: #0b2566;
+      color: #e2ecff;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      font-weight: 400;
+    }
+
+    /* Status Lookup Panel */
+    #domestiq .dm-status-lookup { margin-top: 1.5rem; }
+    #domestiq .dm-status-lookup .dm-checkout-form { background: #fdfdfe; }
+    #domestiq #dmStatusResult:not(:empty) {
+      background: #eefdf5;
+      border-left-color: #0c8f61;
+      color: #0e1b3d;
+    }
+    #domestiq code {
+      background: rgba(22, 72, 192, 0.08);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      color: var(--dm-cobalt);
+    }
+
+    /* Rubric Case Study Cards */
+    #domestiq .dm-case-wrap {
+      width: var(--dm-wrap);
+      margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    }
+    #domestiq .dm-section-heading {
+      margin: 0 0 1.4rem;
+      font-family: var(--dm-display);
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--dm-ink);
+    }
+    #domestiq .dm-case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    #domestiq .dm-card {
+      background: var(--dm-white);
+      border: 1.5px solid var(--dm-line);
+      border-radius: var(--dm-radius);
+      padding: 1.5rem;
+      box-shadow: 0 10px 24px -14px rgba(11, 37, 102, 0.16);
+    }
+    #domestiq .dm-card-tag {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: #e4edff;
+      color: var(--dm-cobalt);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    #domestiq .dm-card h3 {
+      margin: 0 0 0.65rem;
+      font-family: var(--dm-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dm-ink);
+    }
+    #domestiq .dm-card p {
+      margin: 0;
+      color: var(--dm-muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Editorial 4-Column Rules & Team Charter Strips */
+    #domestiq .dm-rules {
+      width: var(--dm-wrap);
+      margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    }
+    #domestiq .dm-rules-last { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+    #domestiq .dm-rules-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1.5px solid var(--dm-ink);
+    }
+    #domestiq .dm-rules-list li { padding: 1.35rem 1.35rem 0.35rem 0; }
+    #domestiq .dm-rules-list li + li { padding-left: 1.35rem; border-left: 1px solid var(--dm-line); }
+    #domestiq .dm-rule-icon {
+      display: block;
+      width: 1.65rem;
+      height: 1.65rem;
+      margin-bottom: 0.85rem;
+      color: var(--dm-cobalt);
+    }
+    #domestiq .dm-rules-list h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--dm-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--dm-ink);
+    }
+    #domestiq .dm-rules-list p {
+      margin: 0;
+      color: var(--dm-muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+    #domestiq .dm-lead-pill {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--dm-cobalt);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Domestiq Section Footer */
+    #domestiq .dm-footer {
+      padding: 1.5rem 0;
+      color: rgba(255, 255, 255, 0.82);
+      background: var(--dm-night);
+      font-size: 0.9rem;
+    }
+    #domestiq .dm-footer p {
+      width: var(--dm-wrap);
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1020px) {
+      #domestiq .dm-checkout-form { grid-template-columns: minmax(0, 1fr); }
+      #domestiq .dm-button { width: 100%; }
+      #domestiq .dm-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #domestiq .dm-case-grid { grid-template-columns: 1fr; }
+      #domestiq .dm-rules-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #domestiq .dm-rules-list li:nth-child(3) { padding-left: 0; border-left: 0; }
+      #domestiq .dm-rules-list li:nth-child(n + 3) { margin-top: 1rem; border-top: 1px solid var(--dm-line); }
+    }
+    @media (max-width: 760px) {
+      #domestiq .dm-hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 7.5rem; }
+      #domestiq .dm-hero-art { max-width: 340px; margin: 0 auto; }
+      #domestiq .dm-fields { grid-template-columns: minmax(0, 1fr); }
+      #domestiq .dm-rules-list { grid-template-columns: minmax(0, 1fr); }
+      #domestiq .dm-rules-list li,
+      #domestiq .dm-rules-list li + li,
+      #domestiq .dm-rules-list li:nth-child(3) { padding: 1.15rem 0; margin-top: 0; border-left: 0; }
+      #domestiq .dm-rules-list li + li { border-top: 1px solid var(--dm-line); }
+    }
+
+    /* =========================================================================
+       3. GLOBAL PORTFOLIO FOOTER
+       ========================================================================= */
+    .shell-footer {
+      background: #090b10;
+      color: #cbd5e1;
+      padding: 3.5rem 0 2.5rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .shell-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .shell-footer h3 {
+      margin: 0 0 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+    .shell-footer h4 {
+      margin: 0 0 0.85rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .shell-skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .shell-skill {
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+    .shell-contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .shell-contact-links a,
+    .shell-contact-links button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .shell-contact-links a:hover,
+    .shell-contact-links button:hover { border-color: #38bdf8; color: #38bdf8; }
+    .shell-footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    @media (max-width: 820px) {
+      .shell-footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       4. REDUCED MOTION & PRINT / SAVE AS PDF
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      #hypeholders .hh-tape-track,
+      #hypeholders .hh-logo::before,
+      #hypeholders .hh-logo::after,
+      #hypeholders .hh-play-btn::after,
+      #domestiq .plane-start,
+      #domestiq .route-trail {
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      @page { margin: 0.45in; size: letter; }
+      body { background: #fff !important; color: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .shell-nav, .no-print, #hypeholders .hh-grain, #hypeholders .hh-scanlines, #hypeholders .hh-tape { display: none !important; }
+      .shell-hero, .shell-footer { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; padding: 1rem 0 !important; }
+      .shell-hero h1, .shell-footer h3 { color: #0f172a !important; }
+      .shell-hero-lead, .privacy-badge { color: #334155 !important; background: #f8fafc !important; }
+      #hypeholders { background: #fff !important; color: #0f172a !important; padding: 1rem 0 !important; }
+      #hypeholders .hh-win, #hypeholders .hh-market, #hypeholders .hh-panel-box, #hypeholders .hh-stat {
+        background: #fff !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      #hypeholders .hh-win *, #hypeholders .hh-titlebar { color: #0f172a !important; text-shadow: none !important; }
+      #hypeholders .hh-titlebar { background: #e2e8f0 !important; padding-bottom: 6px !important; }
+      #hypeholders .hh-tab-pane.hidden { display: block !important; margin-top: 10px; }
+      #domestiq .dm-hero-band { padding-bottom: 1.5rem !important; }
+      #domestiq .dm-search { margin-top: 1rem !important; }
+      #domestiq .dm-card, #domestiq .dm-rules { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP PORTFOLIO SHELL ==================== -->
+  <nav class="shell-nav">
+    <div class="shell-wrap shell-nav-inner">
+      <a href="#top" class="shell-brand">Chris Abreu <span>· Fall 2026 Portfolio</span></a>
+      <div class="shell-links">
+        <a href="#hypeholders" class="hide-sm">01 HypeHolders.io</a>
+        <a href="#domestiq" class="hide-sm">02 Domestiq</a>
+        <a href="#contact" class="hide-sm">About &amp; Contact</a>
+        <button type="button" class="shell-print-btn no-print" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="shell-hero">
+    <div class="shell-wrap">
+      <span class="shell-kicker">Christian Gabriel Abreu-Soto · MIS Senior · C.T. Bauer College of Business, University of Houston</span>
+      <h1>Two Projects Created This Semester</h1>
+      <p class="shell-hero-lead">
+        This Fall 2026 portfolio highlights critical thinking, system architecture, and full-stack execution across <strong>one solo real-time multiplayer project in active development (HypeHolders.io)</strong> and <strong>one completed AWS serverless group capstone (Domestiq, MIS 3371 Group 7)</strong>. Each showcase below adopts the exact visual design system of the project it represents.
+      </p>
+
+      <div class="privacy-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Active development &amp; course repositories are kept private; live deployments, interactive demos, and full Problem / Solution / Limitations case studies are documented below.</span>
+      </div>
+
+      <div class="jump-grid no-print">
+        <a href="#hypeholders" class="jump-card jump-hh">
+          <div class="jump-hh-bar">
+            <span>01 // HYPEHOLDERS.EXE</span>
+            <span>SOLO · ACTIVE DEV</span>
+          </div>
+          <div class="jump-hh-body">
+            <div class="jump-hh-title">HYPE<span>HOLDERS</span>.io</div>
+            <p class="jump-hh-desc">Y2K / Win95 browser battle royale about flipping digital limiteds. 5 Hz Socket.io market engine, 78 cursed items, collusion detection &amp; live MARKET_DEMO.EXE.</p>
+            <span class="jump-hh-cta">ENTER HYPE OS TERMINAL →</span>
+          </div>
+        </a>
+
+        <a href="#domestiq" class="jump-card jump-dm">
+          <div class="jump-dm-bar">
+            <span>02 // Domestiq</span>
+            <span>COMPLETED · GROUP 7</span>
+          </div>
+          <div class="jump-dm-body">
+            <div class="jump-dm-title">Domestic Flight Booking Request System</div>
+            <p class="jump-dm-desc">AWS Serverless capstone for MIS 3371 (Amplify, API Gateway, Lambda, DynamoDB) with dynamic airport mapping, 6+ passenger review routing &amp; live flow simulator.</p>
+            <span class="jump-dm-cta">EXPLORE CLOUD ARCHITECTURE →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 01: HYPEHOLDERS.IO — EXACT HYPEHOLDERS DESIGN SYSTEM
+       ========================================================================= -->
+  <section id="hypeholders" aria-label="Project 1: HypeHolders.io">
+    <div class="hh-grain" aria-hidden="true"></div>
+    <div class="hh-scanlines" aria-hidden="true"></div>
+
+    <!-- Top Scrolling Ticker Tape -->
+    <div class="hh-tape top" aria-hidden="true">
+      <div class="hh-tape-track">
+        <span>USED AIR FRYER <b class="up">+142%</b></span>
+        <span>CURSED LABUBU <b class="rug">RUGGED</b></span>
+        <span>202 TESTS <b class="up">PASSING</b></span>
+        <span>5 HZ SOCKET.IO <b class="up">LIVE</b></span>
+        <span>RUSH HOUR <b class="up">8-9 PM CT</b></span>
+        <span>SOLO PROJECT <b class="dn">ACTIVE DEV</b></span>
+        <span>USED AIR FRYER <b class="up">+142%</b></span>
+        <span>CURSED LABUBU <b class="rug">RUGGED</b></span>
+        <span>202 TESTS <b class="up">PASSING</b></span>
+        <span>5 HZ SOCKET.IO <b class="up">LIVE</b></span>
+        <span>RUSH HOUR <b class="up">8-9 PM CT</b></span>
+        <span>SOLO PROJECT <b class="dn">ACTIVE DEV</b></span>
+      </div>
+    </div>
+
+    <div class="hh-inner">
+      <!-- Main HYPE OS Hero Window -->
+      <div class="hh-win">
+        <div class="hh-titlebar">
+          <span>C:\PROJECTS\01_HYPEHOLDERS_IO\README.EXE</span>
+          <span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+        </div>
+        <div class="hh-win-body">
+          <div class="hh-hero-top">
+            <div>
+              <h2 class="hh-logo" data-text="HYPEHOLDERS.io">HYPE<span>HOLDERS</span><small>.io</small></h2>
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <span class="bfx-beta">SOLO PROJECT · ACTIVE DEV</span>
+                <span style="color:var(--hh-cyan);font-size:20px;">Browser Battle Royale · Flipping Digital Limiteds</span>
+              </div>
+            </div>
+            <a href="https://hypeholders.io" target="_blank" rel="noopener noreferrer" class="hh-play-btn">
+              ▶ PLAY LIVE AT HYPEHOLDERS.IO
+            </a>
+          </div>
+
+          <p style="margin:0 0 14px;font-size:21px;color:var(--hh-ink);max-width:78ch;">
+            Everyone starts with <span style="color:var(--hh-green);">$1,000</span> of play money, three cursed items drop, every Buy click pumps the price for the whole lobby, and somewhere between <span style="color:var(--hh-pink);">6s and 88s</span> the market rugs to zero. Whoever's still holding is the <span style="color:var(--hh-red);">Bagholder</span>.
+          </p>
+
+          <div class="hh-hud-grid">
+            <div class="hh-stat">
+              <b>MARKET ENGINE</b>
+              <span>5 HZ SOCKET.IO</span>
+            </div>
+            <div class="hh-stat cyan">
+              <b>TEST SUITE</b>
+              <span>202 PASSING</span>
+            </div>
+            <div class="hh-stat pink">
+              <b>ITEM POOL</b>
+              <span>78 ITEMS / 6 TRAITS</span>
+            </div>
+            <div class="hh-stat">
+              <b>RUSH HOUR</b>
+              <span>200-PLAYER LOBBY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Mini-Market Simulator (MARKET_DEMO.EXE) -->
+      <div class="hh-demo-layout">
+        <div class="hh-win">
+          <div class="hh-titlebar">
+            <span>MARKET_DEMO.EXE // LIVE ROUND SIMULATOR</span>
+            <span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+          </div>
+          <div class="hh-win-body">
+            <!-- Simulator Recessed HUD Strip -->
+            <div class="hh-hud-grid" style="margin:0 0 12px;">
+              <div class="hh-stat">
+                <b>CASH</b>
+                <span id="hhCash">$1,000</span>
+              </div>
+              <div class="hh-stat cyan">
+                <b>P/L</b>
+                <span id="hhPnl">$0.00</span>
+              </div>
+              <div class="hh-stat cyan">
+                <b>TIMER</b>
+                <span id="hhTimer">0.0s</span>
+              </div>
+              <div id="hhRiskTile" class="hh-stat risk">
+                <b>RUG RISK</b>
+                <span id="hhRiskPct">8%</span>
+                <span class="hh-risk-bar"><i id="hhRiskFill"></i></span>
+              </div>
+            </div>
+
+            <!-- Item Market Card -->
+            <div id="hhMarketCard" class="hh-market" data-trait="hype">
+              <div class="hh-market-bar">
+                <span id="hhItemName">USED AIR FRYER</span>
+                <span id="hhTraitTag" class="m-trait">🔥 HYPE</span>
+              </div>
+              <div style="padding:12px;">
+                <div class="m-top">
+                  <span id="hhPrice" class="m-price">$100.00</span>
+                  <span id="hhDelta" class="m-delta">+0.0%</span>
+                </div>
+
+                <div class="m-chart-box">
+                  <canvas id="hhCanvas"></canvas>
+                  <div id="hhStampOverlay" class="hh-stamp-overlay hidden">
+                    <div id="hhStampText" class="hh-stamp">RUGGED!</div>
+                    <div id="hhStampSub" class="hh-stamp-sub">You got caught holding the bag.</div>
+                  </div>
+                </div>
+
+                <div class="m-btns">
+                  <button type="button" id="hhBuy100" class="hh-btn buy">BUY $100</button>
+                  <button type="button" id="hhBuy250" class="hh-btn buy">BUY $250</button>
+                  <button type="button" id="hhApeIn" class="hh-btn buy max">APE IN</button>
+                </div>
+                <button type="button" id="hhSellAll" class="hh-btn sell idle" disabled>SELL ALL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trait Selector & Simulator Controls -->
+        <div class="hh-win" style="display:flex;flex-direction:column;">
+          <div class="hh-titlebar">
+            <span>TRAIT_SELECTOR.EXE</span>
+            <span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+          </div>
+          <div class="hh-win-body" style="display:flex;flex-direction:column;flex:1;">
+            <p class="hh-tip">
+              Pick any of the 6 bot-driven item personalities to see how its price physics behave (traits change movement, never crash time):
+            </p>
+            <div class="hh-dock" id="hhTraitDock">
+              <button type="button" class="hh-dock-btn" data-trait="steady">🐢 STEADY</button>
+              <button type="button" class="hh-dock-btn" data-trait="wild">🎢 WILD</button>
+              <button type="button" class="hh-dock-btn on" data-trait="hype">🔥 HYPE</button>
+              <button type="button" class="hh-dock-btn" data-trait="lotto">🎰 LOTTO</button>
+              <button type="button" class="hh-dock-btn" data-trait="bouncy">🏀 BOUNCY</button>
+              <button type="button" class="hh-dock-btn" data-trait="hater">😤 HATER</button>
+            </div>
+            <div class="hh-panel-box" style="margin-bottom:14px;flex:1;">
+              <div id="hhTraitDescTitle" style="font-family:var(--hh-pixel);font-size:10px;color:var(--hh-pink);margin-bottom:6px;">🔥 HYPE // MOMENTUM MAGNET</div>
+              <p id="hhTraitDescBody" style="margin:0;font-size:19px;color:var(--hh-ink);">
+                Buys trigger FOMO cascades that pump the chart vertically, followed by sharp profit-taking dips.
+              </p>
+            </div>
+            <button type="button" id="hhNewRound" class="hh-play-btn" style="width:100%;font-size:11px;padding:12px;">
+              ↻ START NEW SIMULATED ROUND
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured Rubric Case Study Windows -->
+      <div class="hh-case-grid">
+        <!-- 1. PROBLEM_STATEMENT.TXT -->
+        <article class="hh-win">
+          <div class="hh-titlebar">
+            <span>PROBLEM_STATEMENT.TXT</span>
+            <span class="tb-btns" aria-hidden="true"><i>_</i><i>×</i></span>
+          </div>
+          <div class="hh-win-body">
+            <p class="hh-tip">01 // Problem Statement</p>
+            <p style="margin:0;font-size:20px;">
+              Designing a fast, replayable real-time multiplayer trading game that solves four classic failure modes: <span style="color:var(--hh-cyan);">self-pump-and-dump exploits</span>, <span style="color:var(--hh-cyan);">dead lobbies</span> for a small player base, <span style="color:var(--hh-cyan);">alt-account collusion/feeding</span> on ranked leaderboards, and <span style="color:var(--hh-cyan);">client-side clock &amp; animation desync</span> across desktop and iOS Safari.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. LIMITATIONS_AND_NEXT.LOG -->
+        <article class="hh-win">
+          <div class="hh-titlebar">
+            <span>LIMITATIONS_AND_NEXT.LOG</span>
+            <span class="tb-btns" aria-hidden="true"><i>_</i><i>×</i></span>
+          </div>
+          <div class="hh-win-body">
+            <p class="hh-tip">03 // Limitations &amp; Critical Thinking</p>
+            <ul class="hh-list">
+              <li><strong>Storage:</strong> Accounts persist in <b>accounts.json</b> on a Railway volume (with hourly/daily snapshots &amp; Cloudflare R2 off-site backups) rather than a relational database.</li>
+              <li><strong>Scaling:</strong> The in-memory matchmaker limits horizontal multi-node scaling until migrated to a Redis adapter.</li>
+              <li><strong>Economy &amp; Legal:</strong> Bot economies require ongoing tuning via <b>balance-sim.js</b> &amp; <b>exploit-probes.js</b>, and live Stripe Moon Pass payments await formal US Privacy/Terms legal review.</li>
+              <li><strong>Next (ROADMAP.md):</strong> SQLite/PostgreSQL migration, Redis Socket.io adapter, and multi-region deployment.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. SOLUTIONS_PRESENTED.EXE (Segmented Tabs) -->
+        <article class="hh-win hh-span-2">
+          <div class="hh-titlebar">
+            <span>SOLUTIONS_PRESENTED.EXE // ARCHITECTURE &amp; EXECUTION</span>
+            <span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+          </div>
+          <div class="hh-win-body">
+            <div class="hh-tabs no-print" role="tablist" aria-label="HypeHolders Solutions Tabs">
+              <button type="button" class="hh-tab active" data-hh-tab="market">Market &amp; Anti-Cheat</button>
+              <button type="button" class="hh-tab" data-hh-tab="retention">Retention &amp; Growth</button>
+              <button type="button" class="hh-tab" data-hh-tab="arch">Architecture &amp; Stack</button>
+            </div>
+
+            <div class="hh-panel-box">
+              <div class="hh-tab-pane" data-hh-pane="market">
+                <ul class="hh-list">
+                  <li><strong>Server-Authoritative 5 Hz Engine:</strong> Socket.io market ticks with a slippage price curve—buys pump and sells walk price back down so players can only profit off others' FOMO.</li>
+                  <li><strong>6 Bot-Driven Personalities &amp; 78 Items:</strong> STEADY, WILD, HYPE, LOTTO, BOUNCY, and HATER traits drive realistic movement without ever telegraphing the 6–88s crash timer.</li>
+                  <li><strong>Alive Lobbies &amp; Rush Hour:</strong> 20–25 bot-filled lobbies (50 max) plus nightly <b>8–9 PM CT Rush Hour</b> funneling up to 200 accounts into one ranked lobby.</li>
+                  <li><strong>Anti-Cheat &amp; Isolation:</strong> Automated collusion watch (<b>server/collusion.js</b>) flags &amp; separates feeders/alts for 7 days; guests never share lobbies with ranked accounts; 60s reconnect seats; <b>202 automated node:test unit tests</b>.</li>
+                </ul>
+              </div>
+
+              <div class="hh-tab-pane hidden" data-hh-pane="retention">
+                <ul class="hh-list">
+                  <li><strong>Y2K / HYPE OS Presentation:</strong> 84 real music &amp; SFX files with a Web Audio low-pass filter that muffles music when you sell out mid-round.</li>
+                  <li><strong>Viral Sharing &amp; Challenge Links:</strong> End-of-round invoices export as 1200×675 PNGs, 1080×1920 story cards, or ~11s vertical video clips (<b>public/clip.js</b>) with <b>?c=</b> score challenge links.</li>
+                  <li><strong>Progression &amp; Marketplace:</strong> 50 levels, Rookie Run goals, daily quests, 14 serial-numbered limiteds (10% tax, level 10 + 2-day account guardrails), Stripe Moon Pass, and Resend 6-digit email verification &amp; 2FA.</li>
+                  <li><strong>Community Automation:</strong> Discord highlight webhooks powered by three bot personas (Moonboy, Rugsy, Mint Condition) and <b>?ref=</b> channel funnel analytics.</li>
+                </ul>
+              </div>
+
+              <div class="hh-tab-pane hidden" data-hh-pane="arch">
+                <ul class="hh-list">
+                  <li><strong>Clean Separation:</strong> Express + Socket.io server with pure, I/O-free game logic in <b>server/engine/lobby.js</b> for fast deterministic testing.</li>
+                  <li><strong>Resilient Persistence:</strong> Railway volume storage backed up hourly/daily and replicated off-site to Cloudflare R2 via minimal S3 Signature V4 (<b>server/s3.js</b>).</li>
+                  <li><strong>Mobile &amp; Safari Performance:</strong> GPU-friendly transform/opacity animation pass, clock-synced countdowns, and a <b>/health</b> stall monitor returning 503 if the game clock stalls.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bottom Scrolling Ticker Tape -->
+    <div class="hh-tape bottom" aria-hidden="true">
+      <div class="hh-tape-track rev">
+        <span>COLLUSION WATCH <b class="up">ACTIVE</b></span>
+        <span>78 CURSED ITEMS <b class="up">LOADED</b></span>
+        <span>84 AUDIO ASSETS <b class="up">WEB AUDIO</b></span>
+        <span>PRIVATE REPO <b class="dn">COMMERCIAL DEV</b></span>
+        <span>HYPEHOLDERS.IO <b class="up">PLAY LIVE</b></span>
+        <span>COLLUSION WATCH <b class="up">ACTIVE</b></span>
+        <span>78 CURSED ITEMS <b class="up">LOADED</b></span>
+        <span>84 AUDIO ASSETS <b class="up">WEB AUDIO</b></span>
+        <span>PRIVATE REPO <b class="dn">COMMERCIAL DEV</b></span>
+        <span>HYPEHOLDERS.IO <b class="up">PLAY LIVE</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 02: DOMESTIQ — EXACT DOMESTIQ AVIATION DESIGN SYSTEM
+       ========================================================================= -->
+  <section id="domestiq" aria-label="Project 2: Domestiq Domestic Flight Booking Request System">
+
+    <!-- Top Sky-to-Cobalt Hero Band -->
+    <div class="dm-hero-band">
+      <div class="dm-nav">
+        <div class="dm-brand">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+          <span>Domestiq</span>
+        </div>
+        <div class="dm-nav-note">MIS 3371 (Section 26253) · Group 7 Completed Capstone</div>
+      </div>
+
+      <div class="dm-hero">
+        <div>
+          <h2>Domestic flight requests, verified in the cloud.</h2>
+          <p class="dm-intro">
+            A serverless AWS domestic flight booking request system engineered by MIS 3371 Group 7. As <strong>Logic Lead</strong>, Chris Abreu configured the <code>DomestiqDB</code> DynamoDB table, built the dual-method Node.js AWS Lambda handler for <code>POST</code> and <code>GET</code> operations, and mapped the AWS API Gateway HTTP routes.
+          </p>
+          <a href="https://main.d1aliql2wd1r6n.amplifyapp.com/" target="_blank" rel="noopener noreferrer" class="dm-button">
+            Launch Live App ↗
+          </a>
+        </div>
+
+        <!-- Exact Domestiq Animated SVG Flight Path -->
+        <div class="dm-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg">
+            <path class="route-ahead" d="M44 392 C 196 412, 376 306, 504 86" />
+            <path class="route-trail" pathLength="1" d="M44 392 C 196 412, 376 306, 504 86" />
+            <circle class="route-stop" cx="44" cy="392" r="7" />
+            <circle class="route-stop" cx="504" cy="86" r="7" />
+            <g class="plane-start">
+              <path class="plane" d="M18 0 L-10 -12 L-5 -2 L-16 -2 L-20 -7 L-23 -7 L-20 0 L-23 7 L-20 7 L-16 2 L-5 2 L-10 12 Z" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Cloudline SVG Wave transitioning into #edf4fc -->
+      <svg class="dm-cloudline" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#edf4fc" d="M0,96 C120,140 240,40 380,82 C520,124 640,30 800,76 C960,122 1120,24 1280,74 C1360,98 1410,88 1440,80 L1440,150 L0,150 Z" />
+      </svg>
+    </div>
+
+    <!-- Floating Interactive Booking & Status Lookup Simulator -->
+    <div class="dm-search">
+      <form id="dmBookingForm" class="dm-checkout-form" novalidate>
+        <fieldset class="dm-fieldset">
+          <legend>
+            Interactive Serverless Flow Demo
+            <span class="dm-trip-type">One-way · POST &amp; GET</span>
+          </legend>
+
+          <div class="dm-fields">
+            <!-- Departure City -->
+            <div class="dm-form-group" id="grpDepCity">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <label for="dmDepCity">Departure City</label>
+              <select id="dmDepCity" class="dm-form-input">
+                <option value="Houston">Houston</option>
+                <option value="New York">New York</option>
+                <option value="Chicago">Chicago</option>
+                <option value="Los Angeles">Los Angeles</option>
+                <option value="Dallas">Dallas</option>
+                <option value="Miami">Miami</option>
+              </select>
+            </div>
+
+            <!-- Departure Airport -->
+            <div class="dm-form-group" id="grpDepAirport">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg>
+              <label for="dmDepAirport">Departure Airport</label>
+              <select id="dmDepAirport" class="dm-form-input"></select>
+            </div>
+
+            <!-- Destination City -->
+            <div class="dm-form-group" id="grpDestCity">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <label for="dmDestCity">Destination City</label>
+              <select id="dmDestCity" class="dm-form-input">
+                <option value="Houston">Houston</option>
+                <option value="New York" selected>New York</option>
+                <option value="Chicago">Chicago</option>
+                <option value="Los Angeles">Los Angeles</option>
+                <option value="Dallas">Dallas</option>
+                <option value="Miami">Miami</option>
+              </select>
+            </div>
+
+            <!-- Destination Airport -->
+            <div class="dm-form-group" id="grpDestAirport">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z"/></svg>
+              <label for="dmDestAirport">Destination Airport</label>
+              <select id="dmDestAirport" class="dm-form-input"></select>
+            </div>
+
+            <!-- Departure Date -->
+            <div class="dm-form-group" id="grpDate">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <label for="dmDate">Departure Date</label>
+              <input id="dmDate" type="date" class="dm-form-input" />
+            </div>
+
+            <!-- Passengers -->
+            <div class="dm-form-group" id="grpPax">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <label for="dmPax">Passengers (1–9)</label>
+              <input id="dmPax" type="number" min="1" max="9" value="2" class="dm-form-input" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit" class="dm-button">Simulate POST /api/booking</button>
+        </div>
+      </form>
+
+      <div id="dmPostStatus" class="dm-search-status" aria-live="polite"></div>
+
+      <!-- Status Lookup Panel (GET /api/booking/{id}) -->
+      <div class="dm-status-lookup">
+        <form id="dmLookupForm" class="dm-checkout-form" novalidate>
+          <fieldset class="dm-fieldset">
+            <legend>
+              Booking Status Lookup
+              <span class="dm-trip-type">GET /api/booking/{id}</span>
+            </legend>
+            <div class="dm-form-group" id="grpLookupId">
+              <svg class="dm-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label for="dmLookupId">Confirmation Number</label>
+              <input id="dmLookupId" type="text" placeholder="e.g. DOM-48291042 (submit above to generate)" class="dm-form-input" />
+            </div>
+          </fieldset>
+          <div>
+            <button type="submit" class="dm-button">Simulate GET Lookup</button>
+          </div>
+        </form>
+        <div id="dmStatusResult" class="dm-search-status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Rubric Case Study Section -->
+    <div class="dm-case-wrap">
+      <h2 class="dm-section-heading">Case Study: Problem, Solution &amp; Limitations</h2>
+      <div class="dm-case-grid">
+        <article class="dm-card">
+          <span class="dm-card-tag">01 · Problem Statement</span>
+          <h3>Uncoordinated Booking Requests</h3>
+          <p>
+            Customers searching for domestic flights experience inaccurate seat counts, double-booked seats, ineligible reservation submissions, and checkout delays when search and reservation workflows lack centralized validation rules and synchronized cloud persistence.
+          </p>
+        </article>
+
+        <article class="dm-card">
+          <span class="dm-card-tag">02 · Solutions Presented</span>
+          <h3>AWS Serverless Architecture</h3>
+          <p>
+            Built a centralized web application (HTML5/CSS3/Vanilla JS on <strong>AWS Amplify</strong>) communicating via <code>fetch()</code> with <strong>AWS API Gateway</strong> (<code>POST /api/booking</code> &amp; <code>GET /api/booking/{id}</code>), a dual-method Node.js <strong>AWS Lambda</strong> handler, and <strong>AWS DynamoDB</strong> (<code>DomestiqDB</code>). Enforces dynamic single/multi-airport selection, frontend + independent backend validation, 6+ passenger <strong>Group Booking Coordinator Review</strong> routing, and confirmation lookup with human-readable timestamps.
+          </p>
+        </article>
+
+        <article class="dm-card">
+          <span class="dm-card-tag">03 · Limitations &amp; Critical Thinking</span>
+          <h3>Capstone Scope &amp; Next Steps</h3>
+          <p>
+            Lifecycle states such as <code>Confirmed</code>, <code>Failed</code>, and <code>Cancelled</code> are modeled in architecture docs but are not backed by live airline GDS inventory or payment gateways. Production readiness would require DynamoDB conditional writes / optimistic locking for real-time seat concurrency, plus migrating from AWS Learner Lab session constraints to production IAM and CI/CD pipelines.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Editorial Strip 1: Core Business Rules Enforced -->
+    <div class="dm-rules">
+      <h2 class="dm-section-heading">Core Business Rules Enforced</h2>
+      <ul class="dm-rules-list">
+        <li>
+          <svg class="dm-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h3>Airport-City Integrity</h3>
+          <p>Each airport must serve its selected city. Single-airport cities auto-populate, while multi-airport hubs require explicit selection.</p>
+        </li>
+        <li>
+          <svg class="dm-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <h3>Route &amp; Date Validation</h3>
+          <p>Destination city and airport must differ from departure, and departure dates must be today or in the future.</p>
+        </li>
+        <li>
+          <svg class="dm-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <h3>Passenger Group Routing</h3>
+          <p>Whole numbers 1–9 only. Requests for 1–5 passengers route to <strong>Submitted</strong>; 6–9 passengers route to <strong>Group Booking Coordinator Review</strong>.</p>
+        </li>
+        <li>
+          <svg class="dm-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h3>Persistent Confirmation Lookup</h3>
+          <p>Every saved request receives a unique <code>transactionId</code> persisted in <code>DomestiqDB</code> and retrievable anytime via confirmation lookup.</p>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Editorial Strip 2: Group 7 Team Charter & Contributions -->
+    <div class="dm-rules dm-rules-last">
+      <h2 class="dm-section-heading">Group 7 Team Charter &amp; Contributions</h2>
+      <ul class="dm-rules-list">
+        <li>
+          <span class="dm-lead-pill">Logic Lead · Portfolio Author</span>
+          <h3>Chris Abreu</h3>
+          <p>Configured the <code>DomestiqDB</code> DynamoDB table, developed the dual-method Lambda handler for POST/GET operations, and mapped API Gateway HTTP routes.</p>
+        </li>
+        <li>
+          <span style="display:inline-block;margin-bottom:0.45rem;font-size:0.78rem;font-weight:700;color:var(--dm-cobalt);">Team Leader</span>
+          <h3>Mirsab Ali</h3>
+          <p>Reviewed AWS Learner Lab cloud architecture accessibility and managed the final GitHub repository merge.</p>
+        </li>
+        <li>
+          <span style="display:inline-block;margin-bottom:0.45rem;font-size:0.78rem;font-weight:700;color:var(--dm-cobalt);">Product / Integration Lead</span>
+          <h3>Abbie Dada</h3>
+          <p>Verified JSON response structures against product requirements and planned frontend GET integration.</p>
+        </li>
+        <li>
+          <span style="display:inline-block;margin-bottom:0.45rem;font-size:0.78rem;font-weight:700;color:var(--dm-cobalt);">Documentation Lead</span>
+          <h3>Kamryn Black</h3>
+          <p>Updated the README and system documentation to reflect AWS serverless infrastructure, database persistence, and status retrieval.</p>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Deep Night Domestiq Footer Band -->
+    <div class="dm-footer">
+      <p>© 2026 MIS 3371 Group 7 · Hosted on AWS Amplify · API Gateway + Lambda + DynamoDB</p>
+    </div>
+  </section>
+
+  <!-- ==================== GLOBAL PORTFOLIO FOOTER ==================== -->
+  <footer id="contact" class="shell-footer">
+    <div class="shell-wrap">
+      <div class="shell-footer-grid">
+        <div>
+          <h4>About</h4>
+          <h3>Chris Abreu</h3>
+          <p style="margin:0 0 0.75rem;font-size:0.9rem;color:#94a3b8;">
+            Christian Gabriel Abreu-Soto · BBA in Management Information Systems &amp; Minor in Philosophy, C.T. Bauer College of Business, University of Houston (Expected Spring 2027).
+          </p>
+          <span class="shell-skill" style="border-color:rgba(56,189,248,0.4);color:#38bdf8;">DataCamp Data Analyst Associate Certified</span>
+        </div>
+
+        <div>
+          <h4>Core Technical Skills</h4>
+          <div class="shell-skill-list">
+            <span class="shell-skill">SQL</span>
+            <span class="shell-skill">Java</span>
+            <span class="shell-skill">JavaScript</span>
+            <span class="shell-skill">Node.js</span>
+            <span class="shell-skill">Express</span>
+            <span class="shell-skill">HTML / CSS</span>
+            <span class="shell-skill">AWS (Lambda, API GW, Amplify, DynamoDB)</span>
+            <span class="shell-skill">Excel</span>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="shell-contact-links">
+            <a href="mailto:cgabreus@cougarnet.uh.edu" style="justify-content:flex-start;"><span>Email:&nbsp;cgabreus@cougarnet.uh.edu</span></a>
+            <button type="button" id="copyEmailBtn" class="no-print"><span>Copy Email</span><span id="copyEmailLabel">Copy</span></button>
+            <button type="button" class="no-print" onclick="window.print()"><span>Print / Save as PDF</span><span>PDF</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shell-footer-bottom">
+        <span>© 2026 Christian Gabriel Abreu-Soto (Chris Abreu)</span>
+        <span>Fall 2026 Academic Portfolio · Single-File Responsive Web App</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    window.onload = function () {
+      /* =======================================================================
+         1. HYPEHOLDERS.IO — MARKET_DEMO.EXE & SEGMENTED TABS
+         ======================================================================= */
+      const hhTraits = {
+        steady: { name: 'VINTAGE TAMAGOTCHI', tag: '🐢 STEADY', title: '🐢 STEADY // LOW-VOLATILITY CLIMBER', desc: 'Steady bot accumulation with gentler dips. Rewards patience until the sudden rug pull.', drift: 1.4, vol: 3.0, dipChance: 0.08 },
+        wild:   { name: 'CURSED LABUBU',      tag: '🎢 WILD',   title: '🎢 WILD // HIGH-VARIANCE WHIPLASH',   desc: 'Massive bot swings in both directions—violent pumps and brutal fake-out dumps.', drift: 1.0, vol: 9.5, dipChance: 0.20 },
+        hype:   { name: 'USED AIR FRYER',     tag: '🔥 HYPE',   title: '🔥 HYPE // MOMENTUM MAGNET',          desc: 'Buys trigger FOMO cascades that pump the chart vertically, followed by sharp profit-taking dips.', drift: 2.0, vol: 5.5, dipChance: 0.14 },
+        lotto:  { name: 'MYSTERY USB DRIVE',  tag: '🎰 LOTTO',  title: '🎰 LOTTO // RARE FRENZY SLEEPER',     desc: 'Slowly bleeds early until a sudden bot frenzy roughly doubles it—if the round survives.', drift: -0.6, vol: 4.5, dipChance: 0.12 },
+        bouncy: { name: 'CHROME CROCS',       tag: '🏀 BOUNCY', title: '🏀 BOUNCY // DIP-BUYING SPRING',      desc: 'Counter-trend bots step in on drops, springing dips back up without guaranteeing safety.', drift: 1.2, vol: 5.0, dipChance: 0.16 },
+        hater:  { name: 'EX-GF HOODIE',       tag: '😤 HATER',  title: '😤 HATER // INVERSE ROTATION',        desc: 'Bots rotate capital into this item whenever other items dump, creating contrarian surges.', drift: 1.5, vol: 6.2, dipChance: 0.13 }
+      };
+
+      const hhCanvas = document.getElementById('hhCanvas');
+      const hhCtx = hhCanvas.getContext('2d');
+      const hhCard = document.getElementById('hhMarketCard');
+      const hhItemName = document.getElementById('hhItemName');
+      const hhTraitTag = document.getElementById('hhTraitTag');
+      const hhPriceEl = document.getElementById('hhPrice');
+      const hhDeltaEl = document.getElementById('hhDelta');
+      const hhCashEl = document.getElementById('hhCash');
+      const hhPnlEl = document.getElementById('hhPnl');
+      const hhTimerEl = document.getElementById('hhTimer');
+      const hhRiskTile = document.getElementById('hhRiskTile');
+      const hhRiskPctEl = document.getElementById('hhRiskPct');
+      const hhRiskFill = document.getElementById('hhRiskFill');
+      const hhStampOverlay = document.getElementById('hhStampOverlay');
+      const hhStampText = document.getElementById('hhStampText');
+      const hhStampSub = document.getElementById('hhStampSub');
+      const hhBuy100 = document.getElementById('hhBuy100');
+      const hhBuy250 = document.getElementById('hhBuy250');
+      const hhApeIn = document.getElementById('hhApeIn');
+      const hhSellAll = document.getElementById('hhSellAll');
+      const hhNewRound = document.getElementById('hhNewRound');
+      const hhTraitDescTitle = document.getElementById('hhTraitDescTitle');
+      const hhTraitDescBody = document.getElementById('hhTraitDescBody');
+
+      let activeTrait = 'hype';
+      let prices = [100];
+      let price = 100;
+      let cash = 1000;
+      let shares = 0;
+      let costBasis = 0;
+      let tick = 0;
+      let rugTick = 65;
+      let ended = false;
+      let lottoFired = false;
+
+      function resizeHhCanvas() {
+        const rect = hhCanvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        hhCanvas.width = Math.max(200, Math.floor(rect.width * dpr));
+        hhCanvas.height = Math.max(120, Math.floor(rect.height * dpr));
+        hhCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawHhChart();
+      }
+
+      function startHhRound() {
+        const t = hhTraits[activeTrait];
+        hhCard.setAttribute('data-trait', activeTrait);
+        hhCard.classList.remove('in-green', 'in-red', 'danger-mode');
+        hhItemName.textContent = t.name;
+        hhTraitTag.textContent = t.tag;
+
+        prices = [100];
+        price = 100;
+        cash = 1000;
+        shares = 0;
+        costBasis = 0;
+        tick = 0;
+        lottoFired = false;
+        ended = false;
+        // 5 Hz ticks -> 40 to 105 ticks (8s - 21s)
+        rugTick = Math.floor(40 + Math.random() * 65);
+
+        hhStampOverlay.classList.add('hidden');
+        updateHhUi();
+        drawHhChart();
+      }
+
+      function updateHhUi() {
+        const posVal = shares * price;
+        const totalEquity = cash + posVal;
+        const pnl = totalEquity - 1000;
+        const pct = ((price - 100) / 100) * 100;
+
+        hhCashEl.textContent = '$' + Math.round(cash).toLocaleString();
+        hhPnlEl.textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
+        hhPnlEl.style.color = pnl > 0 ? '#39ff14' : pnl < 0 ? '#ff1f3d' : '#00f0ff';
+        hhTimerEl.textContent = (tick * 0.2).toFixed(1) + 's';
+
+        hhPriceEl.textContent = '$' + price.toFixed(2);
+        hhDeltaEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%';
+        hhDeltaEl.className = pct >= 0 ? 'm-delta' : 'm-delta down';
+
+        const risk = ended ? 100 : Math.min(96, Math.floor((tick / 100) * 100) + 6);
+        hhRiskPctEl.textContent = risk + '%';
+        hhRiskFill.style.transform = 'scaleX(' + (risk / 100) + ')';
+        if (risk >= 65 && !ended) {
+          hhRiskTile.classList.add('hot');
+          hhCard.classList.add('danger-mode');
+        } else {
+          hhRiskTile.classList.remove('hot');
+          hhCard.classList.remove('danger-mode');
+        }
+
+        // Card holding outline
+        hhCard.classList.remove('in-green', 'in-red');
+        if (shares > 0 && !ended) {
+          hhCard.classList.add(posVal >= costBasis ? 'in-green' : 'in-red');
+        }
+
+        // Buttons state
+        hhBuy100.disabled = ended || cash < 100;
+        hhBuy250.disabled = ended || cash < 250;
+        hhApeIn.disabled = ended || cash < 10;
+
+        if (shares > 0 && !ended) {
+          const openPnl = posVal - costBasis;
+          hhSellAll.disabled = false;
+          hhSellAll.classList.remove('idle');
+          hhSellAll.classList.toggle('hot', openPnl > 0);
+          hhSellAll.textContent = 'SELL ALL (' + (openPnl >= 0 ? '+' : '-') + '$' + Math.abs(openPnl).toFixed(0) + ')';
+        } else {
+          hhSellAll.disabled = true;
+          hhSellAll.classList.add('idle');
+          hhSellAll.classList.remove('hot');
+          hhSellAll.textContent = 'SELL ALL';
+        }
+      }
+
+      function drawHhChart() {
+        const w = hhCanvas.clientWidth;
+        const h = hhCanvas.clientHeight;
+        if (!w || !h) return;
+        hhCtx.clearRect(0, 0, w, h);
+
+        const axisW = 54;
+        const chartW = w - axisW;
+        const maxP = Math.max(145, ...prices) * 1.08;
+        const yFor = (val) => h - 12 - (val / maxP) * (h - 24);
+
+        // Break-even line if holding
+        if (shares > 0 && !ended) {
+          const be = costBasis / shares;
+          const beY = yFor(be);
+          hhCtx.setLineDash([4, 4]);
+          hhCtx.strokeStyle = '#00f0ff';
+          hhCtx.lineWidth = 1.2;
+          hhCtx.beginPath();
+          hhCtx.moveTo(0, beY);
+          hhCtx.lineTo(chartW, beY);
+          hhCtx.stroke();
+          hhCtx.setLineDash([]);
+
+          hhCtx.fillStyle = '#00f0ff';
+          hhCtx.fillRect(chartW + 2, beY - 8, axisW - 4, 16);
+          hhCtx.fillStyle = '#07060a';
+          hhCtx.font = 'bold 10px monospace';
+          hhCtx.fillText('B/E', chartW + 8, beY + 3);
+        }
+
+        // Price line
+        const lineColor = price === 0 ? '#ff1f3d' : price >= 100 ? '#39ff14' : '#ff1f3d';
+        hhCtx.strokeStyle = lineColor;
+        hhCtx.lineWidth = 2.5;
+        hhCtx.beginPath();
+        prices.forEach((p, idx) => {
+          const x = (idx / Math.max(1, prices.length - 1)) * (chartW - 4);
+          const y = yFor(p);
+          if (idx === 0) hhCtx.moveTo(x, y);
+          else hhCtx.lineTo(x, y);
+        });
+        hhCtx.stroke();
+
+        // Right-axis live price tag
+        const curY = Math.max(10, Math.min(h - 10, yFor(price)));
+        hhCtx.fillStyle = lineColor;
+        hhCtx.fillRect(chartW + 2, curY - 9, axisW - 4, 18);
+        hhCtx.fillStyle = '#07060a';
+        hhCtx.font = 'bold 10px monospace';
+        hhCtx.fillText('$' + price.toFixed(0), chartW + 6, curY + 3);
+      }
+
+      function buyHh(amount) {
+        if (ended || cash < amount) return;
+        // Slippage pump
+        price += (amount / 100) * 1.8;
+        prices.push(price);
+        shares += amount / price;
+        costBasis += amount;
+        cash -= amount;
+        updateHhUi();
+        drawHhChart();
+      }
+
+      hhBuy100.addEventListener('click', () => buyHh(100));
+      hhBuy250.addEventListener('click', () => buyHh(250));
+      hhApeIn.addEventListener('click', () => buyHh(cash));
+
+      hhSellAll.addEventListener('click', () => {
+        if (ended || shares <= 0) return;
+        const proceeds = shares * price;
+        cash += proceeds;
+        shares = 0;
+        costBasis = 0;
+        // Slippage walk-down
+        price = Math.max(15, price * 0.96);
+        prices.push(price);
+        updateHhUi();
+        drawHhChart();
+      });
+
+      hhNewRound.addEventListener('click', startHhRound);
+
+      // Trait Dock buttons
+      document.querySelectorAll('#hhTraitDock .hh-dock-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTrait = btn.getAttribute('data-trait');
+          document.querySelectorAll('#hhTraitDock .hh-dock-btn').forEach((b) => b.classList.remove('on'));
+          btn.classList.add('on');
+          const t = hhTraits[activeTrait];
+          hhTraitDescTitle.textContent = t.title;
+          hhTraitDescBody.textContent = t.desc;
+          startHhRound();
+        });
+      });
+
+      // 5 Hz Market Loop
+      setInterval(() => {
+        if (ended) return;
+        tick++;
+        if (tick >= rugTick) {
+          price = 0;
+          prices.push(0);
+          ended = true;
+          const gotRugged = shares > 0;
+          const finalPnl = cash - 1000;
+          shares = 0;
+          costBasis = 0;
+
+          hhStampOverlay.classList.remove('hidden');
+          if (gotRugged) {
+            hhStampText.textContent = 'RUGGED!';
+            hhStampText.className = 'hh-stamp';
+            hhStampSub.textContent = 'Bagholder! Final P/L: ' + (finalPnl >= 0 ? '+$' : '-$') + Math.abs(finalPnl).toFixed(2);
+          } else {
+            hhStampText.textContent = 'SAFE!';
+            hhStampText.className = 'hh-stamp safe';
+            hhStampSub.textContent = 'Out before the rug! Final P/L: ' + (finalPnl >= 0 ? '+$' : '-$') + Math.abs(finalPnl).toFixed(2);
+          }
+          updateHhUi();
+          drawHhChart();
+          return;
+        }
+
+        const t = hhTraits[activeTrait];
+        let delta = t.drift + (Math.random() - 0.48) * t.vol;
+        if (Math.random() < t.dipChance) delta -= 4 + Math.random() * 7;
+        if (activeTrait === 'bouncy' && prices.length > 2 && prices[prices.length - 1] < prices[prices.length - 2] - 4) {
+          delta += 6.5;
+        }
+        if (activeTrait === 'lotto' && !lottoFired && tick > 25 && Math.random() < 0.08) {
+          lottoFired = true;
+          delta += price * 0.75;
+        }
+        price = Math.max(18, price + delta);
+        prices.push(price);
+        if (prices.length > 75) prices.shift();
+        updateHhUi();
+        drawHhChart();
+      }, 200);
+
+      // HypeHolders Segmented Tabs
+      document.querySelectorAll('#hypeholders .hh-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-hh-tab');
+          document.querySelectorAll('#hypeholders .hh-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll('#hypeholders .hh-tab-pane').forEach((pane) => {
+            pane.classList.toggle('hidden', pane.getAttribute('data-hh-pane') !== target);
+          });
+        });
+      });
+
+      window.addEventListener('resize', resizeHhCanvas);
+      resizeHhCanvas();
+      startHhRound();
+
+      /* =======================================================================
+         2. DOMESTIQ — INTERACTIVE SERVERLESS BOOKING & STATUS LOOKUP SIMULATOR
+         ======================================================================= */
+      const dmAirports = {
+        'Houston':     ['IAH — George Bush Intercontinental', 'HOU — William P. Hobby'],
+        'New York':    ['JFK — John F. Kennedy Intl', 'LGA — LaGuardia Airport'],
+        'Chicago':     ['ORD — O\'Hare International', 'MDW — Midway International'],
+        'Los Angeles': ['LAX — Los Angeles International', 'BUR — Hollywood Burbank'],
+        'Dallas':      ['DFW — Dallas/Fort Worth Intl', 'DAL — Dallas Love Field'],
+        'Miami':       ['MIA — Miami International']
+      };
+
+      const dmDepCity = document.getElementById('dmDepCity');
+      const dmDepAirport = document.getElementById('dmDepAirport');
+      const dmDestCity = document.getElementById('dmDestCity');
+      const dmDestAirport = document.getElementById('dmDestAirport');
+      const dmDate = document.getElementById('dmDate');
+      const dmPax = document.getElementById('dmPax');
+      const dmBookingForm = document.getElementById('dmBookingForm');
+      const dmPostStatus = document.getElementById('dmPostStatus');
+      const dmLookupForm = document.getElementById('dmLookupForm');
+      const dmLookupId = document.getElementById('dmLookupId');
+      const dmStatusResult = document.getElementById('dmStatusResult');
+
+      // Local simulated DynamoDB table (DomestiqDB)
+      const domestiqDB = {};
+
+      // Set default departure date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dmDate.value = tomorrow.toISOString().split('T')[0];
+
+      function populateAirports(citySelect, airportSelect) {
+        const list = dmAirports[citySelect.value] || [];
+        airportSelect.innerHTML = '';
+        if (list.length === 1) {
+          const opt = document.createElement('option');
+          opt.value = list[0];
+          opt.textContent = list[0] + ' (Auto)';
+          airportSelect.appendChild(opt);
+        } else {
+          const ph = document.createElement('option');
+          ph.value = '';
+          ph.textContent = 'Select airport...';
+          airportSelect.appendChild(ph);
+          list.forEach((a) => {
+            const opt = document.createElement('option');
+            opt.value = a;
+            opt.textContent = a;
+            airportSelect.appendChild(opt);
+          });
+          // Pre-select first airport for quick testing
+          airportSelect.selectedIndex = 1;
+        }
+      }
+
+      dmDepCity.addEventListener('change', () => populateAirports(dmDepCity, dmDepAirport));
+      dmDestCity.addEventListener('change', () => populateAirports(dmDestCity, dmDestAirport));
+      populateAirports(dmDepCity, dmDepAirport);
+      populateAirports(dmDestCity, dmDestAirport);
+
+      function clearDmErrors() {
+        document.querySelectorAll('#domestiq .dm-form-group').forEach((g) => g.classList.remove('has-error'));
+      }
+
+      dmBookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearDmErrors();
+        dmPostStatus.classList.remove('is-error');
+
+        const depC = dmDepCity.value;
+        const depA = dmDepAirport.value;
+        const destC = dmDestCity.value;
+        const destA = dmDestAirport.value;
+        const dateVal = dmDate.value;
+        const paxVal = Number(dmPax.value);
+
+        const todayStr = new Date().toISOString().split('T')[0];
+        let err = '';
+
+        if (!depA) {
+          document.getElementById('grpDepAirport').classList.add('has-error');
+          err = 'Please select a departure airport for ' + depC + '.';
+        } else if (!destA) {
+          document.getElementById('grpDestAirport').classList.add('has-error');
+          err = 'Please select a destination airport for ' + destC + '.';
+        } else if (depC === destC || depA === destA) {
+          document.getElementById('grpDestCity').classList.add('has-error');
+          err = 'Destination city and airport must differ from departure.';
+        } else if (!dateVal || dateVal < todayStr) {
+          document.getElementById('grpDate').classList.add('has-error');
+          err = 'Departure date must be today or a future date.';
+        } else if (!Number.isInteger(paxVal) || paxVal < 1 || paxVal > 9) {
+          document.getElementById('grpPax').classList.add('has-error');
+          err = 'Number of passengers must be a whole number between 1 and 9.';
+        }
+
+        if (err) {
+          dmPostStatus.classList.add('is-error');
+          dmPostStatus.textContent = err;
+          return;
+        }
+
+        // Generate DOM-XXXXXXXX confirmation ID and persist to simulated DomestiqDB
+        const txId = 'DOM-' + Math.floor(10000000 + Math.random() * 90000000);
+        const status = paxVal >= 6 ? 'Group Booking Coordinator Review' : 'Submitted';
+        const approvalPath = paxVal >= 6 ? 'Group Coordinator Review (6+ Passengers)' : 'Standard Automated Intake';
+        const readableTime = new Date().toLocaleString('en-US', {
+          month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+        });
+
+        const record = {
+          transactionId: txId,
+          departureCity: depC,
+          departureAirport: depA.split(' — ')[0],
+          destinationCity: destC,
+          destinationAirport: destA.split(' — ')[0],
+          departureDate: dateVal,
+          passengers: paxVal,
+          status: status,
+          approvalPath: approvalPath,
+          submittedAt: readableTime
+        };
+        domestiqDB[txId] = record;
+        dmLookupId.value = txId;
+
+        dmPostStatus.innerHTML =
+          '<div><strong>HTTP 201 Created</strong> — Persisted to <code>DomestiqDB</code> via API Gateway → Lambda. Confirmation: <code>' + txId + '</code> (auto-filled below for GET lookup).</div>' +
+          '<pre class="dm-json-pre">' + JSON.stringify(record, null, 2) + '</pre>';
+      });
+
+      dmLookupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('grpLookupId').classList.remove('has-error');
+        dmStatusResult.classList.remove('is-error');
+
+        const id = dmLookupId.value.trim().toUpperCase();
+        if (!id) {
+          document.getElementById('grpLookupId').classList.add('has-error');
+          dmStatusResult.classList.add('is-error');
+          dmStatusResult.textContent = 'Enter a confirmation number (or submit a booking above first).';
+          return;
+        }
+
+        const rec = domestiqDB[id];
+        if (!rec) {
+          document.getElementById('grpLookupId').classList.add('has-error');
+          dmStatusResult.classList.add('is-error');
+          dmStatusResult.innerHTML = 'HTTP 404 — No record found in <code>DomestiqDB</code> for <code>' + id + '</code>.';
+          return;
+        }
+
+        dmStatusResult.innerHTML =
+          '<div><strong>HTTP 200 OK · Record Retrieved from <code>DomestiqDB</code></strong><br>' +
+          'Confirmation: <code>' + rec.transactionId + '</code> · Status: <strong>' + rec.status + '</strong> · Path: ' + rec.approvalPath + '<br>' +
+          'Route: <code>' + rec.departureAirport + '</code> → <code>' + rec.destinationAirport + '</code> · Date: ' + rec.departureDate + ' · Passengers: ' + rec.passengers + ' · Submitted: ' + rec.submittedAt + '</div>';
+      });
+
+      /* =======================================================================
+         3. FOOTER — COPY EMAIL TO CLIPBOARD (IFRAME-SAFE)
+         ======================================================================= */
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const copyEmailLabel = document.getElementById('copyEmailLabel');
+      if (copyEmailBtn && copyEmailLabel) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'cgabreus@cougarnet.uh.edu';
+          const onSuccess = () => {
+            copyEmailLabel.textContent = 'Copied!';
+            setTimeout(() => { copyEmailLabel.textContent = 'Copy'; }, 2000);
+          };
+          const fallbackCopy = () => {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+              document.execCommand('copy');
+              onSuccess();
+            } catch (err) {
+              copyEmailLabel.textContent = email;
+            }
+            document.body.removeChild(tempInput);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(onSuccess).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+    };
+  </script>
+</body>
+</html>
